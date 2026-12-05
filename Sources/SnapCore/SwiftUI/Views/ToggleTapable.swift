@@ -14,7 +14,7 @@ public struct ToggleTapable<Label: View>: View {
 		self.isOnExternal = isOn
 		self.label = label
 
-		// TODO-3: Check whether the workaround is still needed.
+		// TODO-toggle-tapable-workaround: Check whether the workaround is still needed.
 		_isOn = State(initialValue: isOn.wrappedValue)
 	}
 	
