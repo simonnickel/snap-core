@@ -3,7 +3,7 @@
 
 # SnapCore
 
-A package of independent Swift/SwiftUI utilities: extensions, retroactive `Codable` conformances for SwiftUI types, and convenience types.
+A package of independent Swift/SwiftUI utilities: extensions, retroactive `Codable` conformances for SwiftUI types and convenience types.
 
 ## Bug workarounds
 

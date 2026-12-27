@@ -7,7 +7,7 @@
 
 # SnapCore
 
-A collection of Swift and SwiftUI utilities: extensions, convenience types, retroactive `Codable` conformances for SwiftUI types, and workarounds for SwiftUI bugs.
+A collection of Swift and SwiftUI utilities: extensions, convenience types, retroactive `Codable` conformances for SwiftUI types and workarounds for SwiftUI bugs.
 
 [![Documentation][documentation badge]][documentation] 
 
@@ -31,7 +31,7 @@ Extensions and utilities for common Swift patterns.
 
 ## SwiftUI
 
-Extensions, convenience views, environment helpers, and workarounds for SwiftUI bugs.
+Extensions, convenience views, environment helpers and workarounds for SwiftUI bugs.
 
 
 ## UIKit
