@@ -21,4 +21,11 @@ struct AngleCodableTests {
 		#expect(decoded == angle)
 	}
 
+	@Test("Encodes in the format of SwiftUI")
+	func encodedFormat() throws {
+		let data = try JSONEncoder().encode(Angle(radians: 0.5))
+
+		#expect(String(decoding: data, as: UTF8.self) == "0.5")
+	}
+
 }

@@ -6,23 +6,17 @@
 import SwiftUI
 
 /// Extends `Angle` to be `Codable`.
+///
+/// SwiftUI has its own conformance from iOS 26 and macOS 26, which an app uses once these are its deployment target. Both have the same format, so stored data stays readable.
 extension Angle: @retroactive Codable {
 	
-	// `degrees` is not stored, because `radians` already defines the angle and converting back from `degrees` can change the value through floating point rounding, such as `0.1` radians becoming `0.10000000000000002`.
-	enum CodingKeys: CodingKey {
-		case radians
-	}
-	
 	public init(from decoder: Decoder) throws {
-		self.init()
-		
-		let container = try decoder.container(keyedBy: CodingKeys.self)
-		self.radians = try container.decode(CGFloat.self, forKey: .radians)
+		self.init(radians: try decoder.singleValueContainer().decode(Double.self))
 	}
 	
 	public func encode(to encoder: Encoder) throws {
-		var container = encoder.container(keyedBy: CodingKeys.self)
-		try container.encode(radians, forKey: .radians)
+		var container = encoder.singleValueContainer()
+		try container.encode(radians)
 	}
 	
 }

@@ -6,25 +6,22 @@
 import SwiftUI
 
 /// Extends `UnitPoint` to be `Codable`.
+///
+/// SwiftUI has its own conformance from iOS 26 and macOS 26, which an app uses once these are its deployment target. Both have the same format, so stored data stays readable.
 extension UnitPoint: @retroactive Codable {
 	
-	enum CodingKeys: CodingKey {
-		case x
-		case y
-	}
-	
 	public init(from decoder: Decoder) throws {
-		self.init()
-		
-		let container = try decoder.container(keyedBy: CodingKeys.self)
-		self.x = try container.decode(CGFloat.self, forKey: .x)
-		self.y = try container.decode(CGFloat.self, forKey: .y)
+		var container = try decoder.unkeyedContainer()
+		self.init(
+			x: try container.decode(CGFloat.self),
+			y: try container.decode(CGFloat.self),
+		)
 	}
 	
 	public func encode(to encoder: Encoder) throws {
-		var container = encoder.container(keyedBy: CodingKeys.self)
-		try container.encode(x, forKey: .x)
-		try container.encode(y, forKey: .y)
+		var container = encoder.unkeyedContainer()
+		try container.encode(x)
+		try container.encode(y)
 	}
 	
 }
