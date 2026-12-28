@@ -6,7 +6,7 @@
 import Foundation
 import Testing
 import SwiftUI
-@testable import SnapCore
+import SnapCore
 
 struct FontDesignCodableTests {
 

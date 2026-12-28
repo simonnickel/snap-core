@@ -5,7 +5,7 @@
 
 import Testing
 import SwiftUI
-@testable import SnapCore
+import SnapCore
 
 struct ColorAdjustTests {
 
